@@ -2,7 +2,7 @@
 
 Project 2026-27: protein-protein interfaces and mutational analysis of human erythrocyte/liver pyruvate kinase (LPKR, UniProt P30613).
 
-####Alicia Mañas, Lídia Sánchez and Paula Artiz
+#### Alicia Mañas, Lídia Sánchez and Paula Artiz
 
 ## Objective
 
