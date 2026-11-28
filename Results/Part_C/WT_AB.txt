@@ -1,0 +1,14 @@
+LJ check: C-C sigma = 3.40 A, minimum at 3.82 A
+Interaction energy A-B   (wt_check.pdbqt)
+Dielectric: Mehler-Solmajer | LJ combination: geom | ASA: naccess | vdW cap: 2.0
+Buried surface (dASA): 2998.4 A^2
+
+Component                All residues   Interface   Share
+E_elec                         -22.20      -23.25    105%
+E_vdw                         -129.98     -119.57     92%
+dG_solv                         75.79       75.82    100%
+dG(A-B) total                  -76.39      -67.00     88%
+
+Interface (distance < 6.0 A): 44 residues in A, 43 in B
+Energies in kcal/mol.
+WARNING: worst atom pair A:ARG442.NH2 - B:ARG442.NH2 at 2.38 A gives E_vdw = 24.6; see _clashes.csv

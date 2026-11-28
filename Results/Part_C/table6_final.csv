@@ -1,0 +1,17 @@
+variant,interface,category,ours_total,ours_elec,ours_vdw,ours_solv,foldx,flag
+L73P,A-C,pathologic,2.52,0.09,2.15,0.27,5.306,
+G222A,A-C,pathologic,-0.35,-0.19,-0.96,0.8,3.84,
+R337Q,A-C,pathologic,-3.11,-5.17,5.55,-3.5,2.236,
+D339H,A-C,pathologic,1.51,1.57,-0.07,0.0,0.678,
+G341D,A-C,pathologic,20.66,-8.43,25.43,3.66,4.562,CLASH
+K348N,A-C,pathologic,38.44,35.23,2.71,0.49,3.216,
+G358E,A-C,pathologic,134.13,12.06,112.08,9.98,12.788,CLASH
+R359H,A-C,pathologic,12.91,10.87,7.1,-5.08,2.382,
+R359C,A-C,pathologic,5.78,10.25,0.69,-5.17,5.346,
+R385W,A-C,pathologic,13.58,22.85,28.59,-37.87,5.259,CLASH
+N393K,A-C,pathologic,128.71,2.58,125.25,0.86,1.883,CLASH
+E427A,A-C,pathologic,17.81,15.59,2.95,-0.74,-0.397,
+E427D,A-C,pathologic,15.26,10.08,0.66,4.51,1.599,
+G458D,A-B,pathologic,77.93,21.03,50.47,6.43,5.409,CLASH
+A468V,A-B,pathologic,-0.43,-0.19,-0.24,0.0,0.48,
+R569Q,A-B,pathologic,3.5,-0.49,-0.66,4.65,0.052,

@@ -1,0 +1,10 @@
+category,interface,variant,ddG_AB_elec,ddG_AB_solv,ddG_AB_total,ddG_AB_vdw,ddG_AC_elec,ddG_AC_solv,ddG_AC_total,ddG_AC_vdw
+pathologic,A-C,L73P,0.0,0.0,0.0,0.0,0.09,0.27,2.52,2.15
+pathologic,A-C,G222A,0.0,0.0,0.0,0.0,-0.19,0.8,-0.35,-0.96
+pathologic,A-C,R337Q,0.03,0.0,0.03,0.0,-5.17,-3.5,-3.11,5.55
+pathologic,A-C,D339H,0.07,0.0,0.07,0.0,1.57,0.0,1.51,-0.07
+pathologic,A-C,G341D,0.06,0.0,0.06,0.0,-8.43,3.66,20.66,25.43
+pathologic,A-C,R359H,0.21,0.0,0.2,-0.01,10.87,-5.08,12.91,7.1
+pathologic,A-B,G458D,21.03,6.43,77.93,50.47,0.44,0.0,0.44,0.0
+pathologic,A-B,A468V,-0.19,0.0,-0.43,-0.24,0.0,0.0,0.0,0.0
+pathologic,A-B,R569Q,-0.49,4.65,3.5,-0.66,0.3,0.0,0.31,0.0
