@@ -1,0 +1,13 @@
+Interaction energy A-C   (2vgb_amberff.pdbqt)
+vdW cap: 2.0 | interface cutoff: 6.0 A
+Buried surface (dASA): 5851.4 A^2
+
+Component                All residues   Interface   Share
+E_elec                        -135.10     -133.93     99%
+E_vdw                         -291.50     -271.35     93%
+dG_solv                         50.68       50.68    100%
+dG(A-C) total                 -375.92     -354.60     94%
+
+Interface (distance < 6.0 A): 84 residues in A, 87 in C
+Energies in kcal/mol.
+Worst atom pair: A:GLU347.HG2 - C:ALA423.HB1 at 1.46 A, E_vdw = 77.1 (see _clashes.csv)

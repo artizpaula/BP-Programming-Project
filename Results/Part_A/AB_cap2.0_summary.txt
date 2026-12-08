@@ -1,0 +1,13 @@
+Interaction energy A-B   (2vgb_amberff.pdbqt)
+vdW cap: 2.0 | interface cutoff: 6.0 A
+Buried surface (dASA): 2998.9 A^2
+
+Component                All residues   Interface   Share
+E_elec                         -18.22      -19.47    107%
+E_vdw                         -149.59     -139.06     93%
+dG_solv                         73.39       73.42    100%
+dG(A-B) total                  -94.42      -85.11     90%
+
+Interface (distance < 6.0 A): 44 residues in A, 43 in B
+Energies in kcal/mol.
+Worst atom pair: A:ARG442.NH2 - B:ARG442.NH2 at 2.38 A, E_vdw = 24.4 (see _clashes.csv)
