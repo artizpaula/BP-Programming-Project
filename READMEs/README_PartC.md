@@ -12,7 +12,7 @@ This part looks at how known disease variants of LPKR (UniProt P30613) change th
 
 | Step | Script | Output |
 |------|--------|--------|
-| Variants on the interface (UniProt) | `variants.py` (reads `interface_residues.txt`) or `get_variants.py` (reads the PDBQT) | `variants_interface.csv` |
+| Variants on the interface (UniProt) | `get_variants.py` (reads the PDBQT) or `variants.py` (reads the Part A contact lists, `interface_AB_contacts.csv` / `interface_AC_contacts.csv`) | `variants_interface.csv` |
 | Mutant structures and FoldX mutation list | `make_mutants_amber.py` | `mutants/*.sh`, `mutants/wt_check.sh`, `foldx/individual_list.txt` |
 | Run every mutant (mutate, AMBER preparation, energies for A-B and A-C) | `run_all_amber.sh` | `mutants/<variant>_AB.txt`, `_AC.txt` |
 | ddG of our method | `collect_all.py` or `collect_variants.py` | `table6_all.csv`, `table6_ours.csv` |
@@ -35,6 +35,9 @@ To start: `python make_mutants_amber.py --csv variants_interface.csv --pdb 2vgb_
 
 ## Notes
 
-- Variants are mutated in all four chains at once, since the tetramer is symmetric.
+- Our mutants are built in all four chains at once, since the tetramer is symmetric. The FoldX
+  variant runs instead mutate only the two chains of the interface being measured (`LA73P,LC73P;`
+  for A-C, `GA458D,GB458D;` for A-B): chains C and D do not contribute to an A-B interaction
+  energy, so mutating them would change nothing. See `foldx/bm_AB/` and `foldx/bm_AC/`.
 - Requirements: the code of Part A (`interface.py`, `energy.py`), `prepare_files_from_gromacs.py`, GROMACS (`gmx pdb2gmx`, amber99sb-ildn), `biobb_structure_checking`, NACCESS and the FoldX binary (`./foldx` and `rotabase.txt`).
 - The alanine-scan comparison files (`ala_foldx.csv`, `foldx_AB.csv`, `foldx_AC.csv`, `scan_positions.txt`, `cmp_AB.png`, `cmp_AC.png`) were made with the earlier preparation (`prepare.py`), so they are not directly comparable with the variant results above.
