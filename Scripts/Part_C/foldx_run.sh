@@ -25,8 +25,8 @@ cp ../$PDB.pdb .
 ./foldx --command=PositionScan --pdb=${PDB}_Repair.pdb --positions=$(cat scan_positions.txt) --output-dir=out
 # Per-mutation ddG of binding = AnalyseComplex(mutant) - AnalyseComplex(WT), see step 4.
 
-# 4. Variants: BuildModel makes the mutant (3 runs, averaged) + the WT reference
-./foldx --command=BuildModel --pdb=${PDB}_Repair.pdb --mutant-file=individual_list.txt --numberOfRuns=3 --output-dir=out
+# 4. Variants: BuildModel makes the mutant (5 runs, averaged) + the WT reference
+./foldx --command=BuildModel --pdb=${PDB}_Repair.pdb --mutant-file=individual_list.txt --numberOfRuns=5 --output-dir=out
 
 # Binding energy change of each variant
 NUMBER_OF_VARIANTS=$(wc -l < individual_list.txt)

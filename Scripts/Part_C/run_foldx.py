@@ -4,7 +4,7 @@
 run_foldx.py - FoldX binding ddG for a list of mutations (Ala scan or variants).
 Examples: python3 run_foldx.py --mutfile ala_list.txt --prefix ala --runs 1 --only 1   # test
   python3 run_foldx.py --mutfile ala_list.txt --prefix ala --runs 1
-  python3 run_foldx.py --mutfile individual_list.txt --prefix var --runs 3
+  python3 run_foldx.py --mutfile individual_list.txt --prefix var --runs 5
 """
 
 import argparse
