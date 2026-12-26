@@ -20,6 +20,48 @@ dG(A-B) = dG_elec + dG_vdw + dG_solv(A-B) - dG_solv(A) - dG_solv(B)
 
 Interfaces analysed: **A-B** and **A-C** of the biological assembly (chain A is used as the reference chain because of the symmetry).
 
+## Wild-type reference energies
+
+Every ddG in this repository is measured against these values, obtained by passing the
+unmutated structure through the same preparation as the mutants (`mutants/wt_check.sh`):
+
+| Interface | dG (kcal/mol) | Buried surface (Å²) | Interface residues |
+|---|---|---|---|
+| A-B | −94.42 | 2998.9 | 44 in A, 43 in B |
+| A-C | −375.92 | 5851.4 | 84 in A, 87 in C |
+
+Full breakdown in `Results/Part_C/WT_AB.txt` and `WT_AC.txt`.
+
+## Status of each part
+
+| Part | Scripts | Results | Notes |
+|---|---|---|---|
+| A — preparation and energy engine | complete | complete | `energy.py`, `interface.py`, per-interface and per-residue energies at four vdW caps |
+| B — Ala scanning and figures | **missing** | **missing** | `alascan.py` is not in the repository; Part B is not reproducible as it stands |
+| C — variants and FoldX | complete | variants complete, Ala scan stale | 34 CNSHA2 variants rerun 2026-12-25 with the AMBER preparation |
+
+**Part C, two different vintages.** The variant results (`WT_*.txt`, `variants_*.csv`,
+`table6_*.csv`, `var_foldx.csv`) were regenerated on 2026-12-25 with the AMBER preparation
+of Parts A and B and now cover all 34 variants. The FoldX alanine scan
+(`ala_foldx.csv`, `foldx_AB.csv`, `foldx_AC.csv`, `scan_positions.txt`, `cmp_AB.png`,
+`cmp_AC.png`) still comes from the earlier `prepare.py` route and the earlier wild-type
+reference, so its numbers are **not** on the same footing and should not be compared term by
+term with the variant tables. See `READMEs/README_PartC.md`.
+
+## Our method vs FoldX (question 6)
+
+Over the 34 variants: Pearson r = 0.59, Spearman rho = 0.39.
+
+This agreement is carried by the steric artifacts of the rigid model. Six variants (N393K,
+G358E, G458D, V320L, K348N, I342F) have ddG > 35 kcal/mol, almost entirely in the vdW term,
+because the side chain is substituted into the rigid crystal structure with no repacking;
+FoldX repacks with its rotamer library and these collapse to 0.4–18.7. Excluding them,
+r = 0.22. The `CLASH` flag in `table6_final.csv` marks them.
+
+The two methods also disagree in the opposite direction on charged interactions: at the
+Lys348–Glu427 salt bridge our unscreened Coulomb term gives +39.0 (K348N) and +21.2 (E427A)
+where FoldX gives +3.5 and −2.3. Both methods flag the site; they disagree on magnitude.
+
 ## Team and tasks
 
 ### Person A: Preparation and energy engine (Steps 1 and 2)
@@ -28,7 +70,6 @@ Interfaces analysed: **A-B** and **A-C** of the biological assembly (chain A is 
 - Choose the distance cut-off in PyMOL (+1-2 Å) and write the interface residue script.
 - Write `energy.py` (vdW, Mehler-Solmajer electrostatics, NACCESS solvation, total dG).
 - Per-residue energies; check that the interface holds most of the energy; plots, table and classification of interactions.
-- Optional: energy-based interface definition and PBSA.
 - **Delivers to B and C:** the PDBQT, the list of interface residues and `energy.py` with a clear API.
 
 ### Person B: Ala-scanning and figures (Steps 3 and 4)
@@ -49,15 +90,15 @@ Interfaces analysed: **A-B** and **A-C** of the biological assembly (chain A is 
 ```
 2VGB --> clean + prepare (A) --> 2vgb_fixed.pdb / .pdbqt
                                    |
-              interface residues (A) --> interface_residues.txt
+              interface residues (A) --> interface_*_contacts.csv
                                    |
               energy.py (A): dG per interface and per residue
                /                  |                        \
    alascan.py (B)        variants (C)                  FoldX (C)
-   Ala-scan ddG          variants.py                   foldx_run.sh
-                         make_mutants.py               make_scan_list.py
-                         mutants/*.sh -> energy.py     run_foldx.py
-                         collect_variants.py
+   Ala-scan ddG          get_variants.py               foldx_run.sh
+                         make_mutants_amber.py         make_scan_list.py
+                         run_all_amber.sh -> energy.py run_foldx.py
+                         collect_all.py
                \                  |                        /
                   compare_foldx.py  +  join_table6.py  -->  tables and plots
 ```
@@ -66,20 +107,25 @@ Interfaces analysed: **A-B** and **A-C** of the biological assembly (chain A is 
 
 | # | Script | Output |
 |---|--------|--------|
-| 1 | `variants.py` (or `get_variants.py`) | `variants_interface.csv` |
-| 2 | `make_mutants.py` | `mutants/*.sh`, `foldx/individual_list.txt` |
-| 3 | run each `mutants/<variant>.sh` | `mutants/<variant>_AB.txt`, `_AC.txt` |
-| 4 | `collect_variants.py` (or `collect_all.py`) | `table6_ours.csv` / `table6_all.csv` |
+| 1 | `get_variants.py` (or `variants.py`) | `variants_interface.csv`, `variants_all.csv` |
+| 2 | `make_mutants_amber.py` | `mutants/*.sh`, `mutants/wt_check.sh`, `foldx/individual_list.txt` |
+| 3 | `run_all_amber.sh` (runs every `mutants/<variant>.sh`) | `mutants/<variant>_AB.txt`, `_AC.txt` |
+| 4 | `collect_all.py` (or `collect_variants.py`, `collect_amber.py`) | `table6_all.csv` / `table6_ours.csv` |
 | 5 | `make_scan_list.py` | `foldx/scan_positions.txt` |
 | 6 | `foldx_run.sh` | `foldx/out/` |
-| 7 | `run_foldx.py --prefix ala` / `--prefix var --runs 3` | `ala_foldx.csv`, `foldx_AB.csv`, `foldx_AC.csv`, `var_foldx.csv` |
+| 7 | `run_foldx.py --prefix ala` / `--prefix var --runs 5` | `ala_foldx.csv`, `foldx_AB.csv`, `foldx_AC.csv`, `var_foldx.csv` |
 | 8 | `compare_foldx.py` | Ala-scan comparison plot |
 | 9 | `join_table6.py` | `table6_final.csv` |
+
+Step 2 replaces the earlier `make_mutants.py`: mutants are prepared with
+`gmx pdb2gmx` (amber99sb-ildn) plus `prepare_files_from_gromacs.py`, the same route as
+Parts A and B, instead of `prepare.py`.
 
 ## Requirements
 
 - Python 3 with numpy, scipy, matplotlib and Biopython
 - `biobb_structure_checking` (conda: `conda install -c bioconda biobb_structure_checking`)
+- GROMACS (`gmx pdb2gmx`, `gmx grompp`) with the amber99sb-ildn force field, for the mutant preparation
 - NACCESS (surface areas)
 - Force-field parameters and helper scripts from the course repository (https://github.com/jlgelpi/BioPhysics/tree/master/Energy_analysis_project)
 - FoldX 5 (academic licence, https://foldxsuite.crg.eu): `foldx` binary and `rotabase.txt`. They are not included in this repository.
@@ -89,13 +135,24 @@ Interfaces analysed: **A-B** and **A-C** of the biological assembly (chain A is 
 - Energies in kcal/mol. ddG = E(mutant) - E(WT); positive = the interface loses stability.
 - Variants are mutated in all 4 chains at once (symmetric tetramer).
 - In `table6_final.csv`, the flag `CLASH` marks variants where our vdW term changes by more than 10 kcal/mol (atom overlap in the rigid model, not a real effect).
+- FoldX ddG of binding is averaged over 5 BuildModel runs on the repaired structure, and is
+  ddG_complex − (ddG_chain1 + ddG_chain2). Each variant was run only at its own interface, so
+  the opposite `ddg_*` column of `var_foldx.csv` is empty.
+- `variants_all.csv` and `variants_interface.csv` are currently identical, as are
+  `table6_all.csv` and `table6_ours.csv`: all 34 variants sit at an interface, so the
+  earlier interface subset no longer exists. Both names are kept because different scripts
+  read each.
 
 ## Repository layout
 
 ```
-scripts/    all .py and .sh files
-data/       variants_interface.csv, interface_residues.txt, FoldX mutation lists
-results/    result tables (CSV) and final figures (PNG)
+READMEs/            one README per part
+Scripts/Part_A/     energy.py, forcefield.py, interface.py, prepare_files_from_gromacs.py
+Scripts/Part_B/     (empty: alascan.py missing)
+Scripts/Part_C/     variants, mutant building, FoldX and table scripts
+Results/Part_A/     per-interface and per-residue energies, contact lists, figures
+Results/Part_B/     (empty)
+Results/Part_C/     variant tables, FoldX tables, wild-type references, comparison plots
 README.md
 ```
 
