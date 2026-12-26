@@ -103,24 +103,6 @@ where FoldX gives +3.5 and −2.3. Both methods flag the site; they disagree on 
                   compare_foldx.py  +  join_table6.py  -->  tables and plots
 ```
 
-### Part C scripts, in order
-
-| # | Script | Output |
-|---|--------|--------|
-| 1 | `get_variants.py` (or `variants.py`) | `variants_interface.csv`, `variants_all.csv` |
-| 2 | `make_mutants_amber.py` | `mutants/*.sh`, `mutants/wt_check.sh`, `foldx/individual_list.txt` |
-| 3 | `run_all_amber.sh` (runs every `mutants/<variant>.sh`) | `mutants/<variant>_AB.txt`, `_AC.txt` |
-| 4 | `collect_all.py` (or `collect_variants.py`, `collect_amber.py`) | `table6_all.csv` / `table6_ours.csv` |
-| 5 | `make_scan_list.py` | `foldx/scan_positions.txt` |
-| 6 | `foldx_run.sh` | `foldx/out/` |
-| 7 | `run_foldx.py --prefix ala` / `--prefix var --runs 5` | `ala_foldx.csv`, `foldx_AB.csv`, `foldx_AC.csv`, `var_foldx.csv` |
-| 8 | `compare_foldx.py` | Ala-scan comparison plot |
-| 9 | `join_table6.py` | `table6_final.csv` |
-
-Step 2 replaces the earlier `make_mutants.py`: mutants are prepared with
-`gmx pdb2gmx` (amber99sb-ildn) plus `prepare_files_from_gromacs.py`, the same route as
-Parts A and B, instead of `prepare.py`.
-
 ## Requirements
 
 - Python 3 with numpy, scipy, matplotlib and Biopython
